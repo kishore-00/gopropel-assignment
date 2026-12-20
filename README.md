@@ -98,3 +98,15 @@ fun loadKitchens() {
 1. Delivery booking with address validation and slot capacity.
 2. Real subscription management with renewal status, receipts, and cancellation.
 3. Order history and delivery tracking.
+
+## Task 4 · How I used AI
+
+**Tool and share.** I used OpenAI Codex to scaffold the Android project and generate the Kotlin and Compose implementation, bundled kitchen data, local trial storage, and Logcat analytics. Codex drafted approximately all of the standalone app code in this branch.
+
+**Best prompt, copied exactly**
+
+> help me complete this assignment step by step, starting with building the Tiffin app in Kotlin and Jetpack Compose
+
+**What went wrong.** The initial theme used `android:windowLightNavigationBar` in its base resources. Android lint caught that the attribute requires API 27 even though the app supports API 24. We removed the attribute and used an AndroidX edge-to-edge scrim for older navigation bars. The next build and lint check passed with zero lint errors.
+
+**Handwritten work.** My handwritten share of this standalone implementation was zero. I provided the spec and directed the work during the build and review.
