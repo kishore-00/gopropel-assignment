@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -31,14 +32,20 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,6 +53,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -61,6 +69,9 @@ internal fun CatalogScreen(
     onOpen: (Kitchen) -> Unit,
     onBack: (() -> Unit)? = null,
 ) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var diet by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var price by rememberSaveable { mutableStateOf("") }
     ScreenFrame {
         if (onBack != null) ScreenAction(Icons.AutoMirrored.Filled.ArrowBack, "Back to kitchens", onBack)
         when (state) {
@@ -69,6 +80,15 @@ internal fun CatalogScreen(
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                val term = query.trim()
+                val limit = price.toIntOrNull()
+                val matches = state.kitchens.filter { kitchen ->
+                    (diet == null || kitchen.vegetarian == diet) &&
+                        (limit == null || kitchen.price <= limit) &&
+                        (kitchen.name.contains(term, ignoreCase = true) ||
+                            kitchen.cuisine.contains(term, ignoreCase = true) ||
+                            kitchen.neighborhood.contains(term, ignoreCase = true))
+                }
                 item {
                     Column(
                         modifier = Modifier.padding(bottom = 8.dp),
@@ -76,10 +96,48 @@ internal fun CatalogScreen(
                     ) {
                         Text("Tiffin", style = MaterialTheme.typography.titleLarge, color = Green)
                         ScreenTitle("Kitchens near you")
-                        Text("Discover home-cooked lunches in Bengaluru.", color = Muted)
+                        OutlinedTextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Search kitchens") },
+                            placeholder = { Text("Name, cuisine or neighborhood") },
+                            singleLine = true,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(true, false).forEach { vegetarian ->
+                                FilterChip(
+                                    selected = diet == vegetarian,
+                                    onClick = { diet = if (diet == vegetarian) null else vegetarian },
+                                    label = { Text(if (vegetarian) "Veg" else "Non-veg") },
+                                )
+                            }
+                        }
+                        OutlinedTextField(
+                            value = price,
+                            onValueChange = { input ->
+                                if (input.isEmpty() || (input.all { it in '0'..'9' } && input.toIntOrNull() != null)) {
+                                    price = input
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Max price per tiffin (INR)") },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            singleLine = true,
+                        )
+                        if (query.isNotEmpty() || price.isNotEmpty() || diet != null) {
+                            TextButton(onClick = {
+                                query = ""
+                                price = ""
+                                diet = null
+                            }) { Text("Clear all") }
+                        }
                     }
                 }
-                items(state.kitchens, key = Kitchen::id) { kitchen ->
+                if (matches.isEmpty()) {
+                    item { Text("No kitchens match your search and filters.", color = Muted) }
+                }
+                items(matches, key = Kitchen::id) { kitchen ->
                     KitchenCard(kitchen, onClick = { onOpen(kitchen) })
                 }
             }

@@ -1,5 +1,7 @@
 # Tiffin
 
+Tiffin is a standalone Android app with a bundled Bengaluru kitchen catalog and an on-device simulated subscription.
+
 ## What I cut and why
 
 - Used a fixed set of Bengaluru neighborhoods instead of collecting device location. This keeps kitchen browsing available offline and avoids a permission prompt.
@@ -18,7 +20,7 @@ Open **Tiffin** from the launcher on Android 7.0 (API 24) or later. On Windows, 
 
 ## Try the app
 
-- Browse the bundled kitchens and open one to see its menu preview. Starting the simulated trial unlocks full menus and delivery windows immediately.
+- Search the bundled kitchens by name, cuisine, or neighborhood and filter by diet and maximum price. Open one to see its menu preview. Starting the simulated trial unlocks full menus and delivery windows immediately.
 - To see the automatic paywall, start fresh and open the app three times, ending the app process between opens. Rotation, resuming from the background, and Android restoring a saved screen do not count as launches. You can also open the paywall from **Subscribe** before starting the trial.
 - Start the ₹1 demo trial, force-stop the app, and reopen it. The purchase stays active. The label changes from **Trial active** to **Membership active** after 24 elapsed hours. Tiffin never charges money.
 - To reset the trial and launch count on a test device, run `adb shell pm clear com.tiffin.app`.
@@ -101,7 +103,7 @@ fun loadKitchens() {
 
 ## Task 4 · How I used AI
 
-**Tool and share.** I used OpenAI Codex to scaffold the Android project and generate the Kotlin and Compose implementation, bundled kitchen data, local trial storage, and Logcat analytics. Codex drafted approximately all of the standalone app code in this branch.
+**Tool and share.** I used OpenAI Codex to scaffold the Android project and draft approximately all of the original standalone prototype, including the Compose screens, bundled kitchen data, local trial storage, and Logcat analytics. This build also carries over the catalog filters from the Android revision I uploaded separately. The authorship split for those filters is unverified.
 
 **Best prompt, copied exactly**
 

@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
@@ -52,6 +53,7 @@ private fun TiffinApp(model: TiffinViewModel, showLaunchOffer: Boolean) {
         mutableStateOf(if (showLaunchOffer) LAUNCH_OFFER else null)
     }
     var loggedLaunchOffer by rememberSaveable { mutableStateOf(false) }
+    val catalogState = rememberSaveableStateHolder()
     val listScroll = rememberLazyListState()
     val hasTrial = model.trialStartedAt != 0L
     val activatesAt = model.trialStartedAt + TRIAL_DURATION_MILLIS
@@ -129,15 +131,17 @@ private fun TiffinApp(model: TiffinViewModel, showLaunchOffer: Boolean) {
                 onOpen = {},
                 onBack = { kitchenId = null },
             )
-            else -> CatalogScreen(
-                state = state,
-                listScroll = listScroll,
-                onRetry = model::loadKitchens,
-                onOpen = { selected ->
-                    kitchenId = selected.id
-                    model.viewKitchen(selected.id)
-                },
-            )
+            else -> catalogState.SaveableStateProvider("catalog") {
+                CatalogScreen(
+                    state = state,
+                    listScroll = listScroll,
+                    onRetry = model::loadKitchens,
+                    onOpen = { selected ->
+                        kitchenId = selected.id
+                        model.viewKitchen(selected.id)
+                    },
+                )
+            }
         }
     }
 }
