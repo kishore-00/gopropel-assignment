@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(0, 0),
-            navigationBarStyle = SystemBarStyle.light(0, 0),
+            navigationBarStyle = SystemBarStyle.light(scrim = 0, darkScrim = 0x66000000),
         )
         val showLaunchOffer = model.registerLaunch(restoringActivity = savedInstanceState != null)
         setContent {
