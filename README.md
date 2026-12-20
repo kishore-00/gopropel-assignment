@@ -26,3 +26,61 @@ Open **Tiffin** from the launcher on Android 7.0 (API 24) or later. On Windows, 
 ## Analytics
 
 Filter Logcat by `TiffinAnalytics` to see `app_opened`, `kitchen_viewed`, `paywall_viewed`, and `trial_started`. Together they cover a user's path from opening Tiffin through discovery, seeing the offer, and starting the trial.
+
+## Task 2 · Kitchen list code review
+
+1. **The list is temporary and unobservable.** Each recomposition creates an empty list, and `addAll()` on a plain mutable list does not notify Compose, so users may see an empty screen even after data arrives.
+2. **The effect is keyed by the mutable result list.** A fresh empty list can compare unequal to the previous list after it fills, restarting the request on recomposition and wasting time and API quota.
+3. **The network read blocks the main thread.** `LaunchedEffect` starts on the UI dispatcher, where `URL.readText()` can freeze the screen or cause Android to reject the network call and crash the app.
+4. **A secret API key is embedded in the client and sent in the URL.** Someone can recover it from the APK, and the URL can expose it in logs, putting the service quota and billing account at risk.
+
+### Corrected Kotlin
+
+The composable reads observable state from the ViewModel. Tiffin's repository reads the bundled `kitchens.json` asset, so the prototype needs no API credentials. A hosted catalog would keep any privileged upstream key on its server.
+
+```kotlin
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.Composable
+
+@Composable
+internal fun KitchenList(vm: TiffinViewModel, onOpen: (Kitchen) -> Unit) {
+    CatalogScreen(
+        state = vm.kitchenList,
+        listScroll = rememberLazyListState(),
+        onRetry = vm::loadKitchens,
+        onOpen = onOpen,
+    )
+}
+```
+
+The existing `TiffinViewModel` starts the initial load once per ViewModel instance. The repository reads and parses the asset on `Dispatchers.IO`. The screen renders loading, empty, error, and ready states and calls `loadKitchens()` when the user taps **Try again**.
+
+```kotlin
+// Listing members of TiffinViewModel
+private val repository = KitchenRepository(application)
+
+var kitchenList by mutableStateOf<KitchenListState>(KitchenListState.Loading)
+    private set
+
+init {
+    loadKitchens()
+}
+
+fun loadKitchens() {
+    kitchenList = KitchenListState.Loading
+    viewModelScope.launch {
+        kitchenList = withContext(Dispatchers.IO) {
+            try {
+                val kitchens = repository.load()
+                if (kitchens.isEmpty()) KitchenListState.Empty else KitchenListState.Ready(kitchens)
+            } catch (error: IOException) {
+                Log.w("Tiffin", "Unable to read the local kitchen catalog", error)
+                KitchenListState.Error
+            } catch (error: JSONException) {
+                Log.w("Tiffin", "Invalid local kitchen catalog", error)
+                KitchenListState.Error
+            }
+        }
+    }
+}
+```
