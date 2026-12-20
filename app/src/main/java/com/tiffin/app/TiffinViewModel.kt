@@ -92,7 +92,12 @@ internal class TiffinViewModel(application: Application) : AndroidViewModel(appl
         isPurchasing = true
         viewModelScope.launch {
             val saved = withContext(Dispatchers.IO) {
-                preferences.edit().putLong(TRIAL_TIMESTAMP, now).commit()
+                val committed = preferences.edit().putLong(TRIAL_TIMESTAMP, now).commit()
+                if (!committed) {
+                    // SharedPreferences changes its in-memory value before writing to disk.
+                    preferences.edit().remove(TRIAL_TIMESTAMP).apply()
+                }
+                committed
             }
             if (saved) {
                 trialStartedAt = now
