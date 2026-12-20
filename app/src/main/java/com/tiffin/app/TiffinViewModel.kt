@@ -52,7 +52,8 @@ internal class TiffinViewModel(application: Application) : AndroidViewModel(appl
 
         val launches = preferences.getInt(LAUNCH_COUNT, 0)
         if (launches < OFFER_LAUNCH) {
-            preferences.edit().putInt(LAUNCH_COUNT, launches + 1).commit()
+            val saved = preferences.edit().putInt(LAUNCH_COUNT, launches + 1).commit()
+            if (!saved) Log.w("Tiffin", "Unable to save the launch count")
         }
         analytics.track("app_opened")
         return launches + 1 == OFFER_LAUNCH && trialStartedAt == 0L
