@@ -1,0 +1,398 @@
+[
+  {
+    "id": "amma",
+    "name": "Amma’s Rasoi",
+    "cuisine": "South Indian",
+    "neighborhood": "Jayanagar",
+    "price": 129,
+    "vegetarian": true,
+    "rating": 4.8,
+    "description": "A Jayanagar home kitchen serving rice, sambar and vegetables seasoned the way Amma makes them.",
+    "deliveryWindow": "12:00–1:30 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Lemon rice, beans poriyal and yogurt"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Rice, drumstick sambar and carrot kosambari"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Bisi bele bath and cucumber salad"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Tamarind rice and potato palya"
+      },
+      {
+        "day": "Friday",
+        "meal": "Curd rice, beetroot poriyal and mango pickle"
+      }
+    ]
+  },
+  {
+    "id": "jeera",
+    "name": "Jeera & Ghee",
+    "cuisine": "North Indian",
+    "neighborhood": "Indiranagar",
+    "price": 159,
+    "vegetarian": true,
+    "rating": 4.7,
+    "description": "Seasonal sabzis, soft rotis and a different dal each day, cooked in small batches.",
+    "deliveryWindow": "12:30–2:00 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Rajma, jeera rice and kachumber"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Aloo gobi, rotis and dal tadka"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Chole, rice and onion salad"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Bhindi masala, rotis and moong dal"
+      },
+      {
+        "day": "Friday",
+        "meal": "Kadhi, jeera rice and pickle"
+      }
+    ]
+  },
+  {
+    "id": "coconut",
+    "name": "Coconut Table",
+    "cuisine": "Kerala",
+    "neighborhood": "Koramangala",
+    "price": 179,
+    "vegetarian": false,
+    "rating": 4.9,
+    "description": "A Kerala kitchen with coconut-rich curries, thoran and red rice.",
+    "deliveryWindow": "12:00–1:30 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Chicken stew, appam and coconut chutney"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Red rice, fish curry and cabbage thoran"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Vegetable avial, rice and pappadam"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Egg roast, appam and cucumber salad"
+      },
+      {
+        "day": "Friday",
+        "meal": "Rice, chicken curry and green bean thoran"
+      }
+    ]
+  },
+  {
+    "id": "millet",
+    "name": "Millet & More",
+    "cuisine": "Karnataka",
+    "neighborhood": "HSR Layout",
+    "price": 139,
+    "vegetarian": true,
+    "rating": 4.6,
+    "description": "Millet lunches paired with pulses and the vegetables available at the local market.",
+    "deliveryWindow": "12:30–2:00 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Ragi mudde, greens saaru and kosambari"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Foxtail millet khichdi and yogurt"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Jowar roti, brinjal palya and dal"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Millet lemon rice and sprouts salad"
+      },
+      {
+        "day": "Friday",
+        "meal": "Little millet upma and coconut chutney"
+      }
+    ]
+  },
+  {
+    "id": "sunday",
+    "name": "The Sunday Kitchen",
+    "cuisine": "Bengali",
+    "neighborhood": "Banaswadi",
+    "price": 189,
+    "vegetarian": false,
+    "rating": 4.8,
+    "description": "Bengali home cooking with mustard, greens and fish curries over steamed rice.",
+    "deliveryWindow": "12:00–1:45 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Mustard fish, rice and sautéed greens"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Moong dal, aloo posto and rice"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Chicken jhol, rice and tomato chutney"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Cholar dal, luchi and cucumber"
+      },
+      {
+        "day": "Friday",
+        "meal": "Fish jhol, rice and cabbage ghonto"
+      }
+    ]
+  },
+  {
+    "id": "rotli",
+    "name": "Rotli House",
+    "cuisine": "Gujarati",
+    "neighborhood": "Basavanagudi",
+    "price": 149,
+    "vegetarian": true,
+    "rating": 4.5,
+    "description": "Gujarati comfort food with fresh rotlis, dal and the occasional sweet.",
+    "deliveryWindow": "12:00–1:30 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Rotlis, sev tameta and Gujarati dal"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Khichdi, kadhi and pickle"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Thepla, potato shaak and yogurt"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Rotlis, ringna bateta and dal"
+      },
+      {
+        "day": "Friday",
+        "meal": "Vegetable pulao, kadhi and sukhdi"
+      }
+    ]
+  },
+  {
+    "id": "curry-leaf",
+    "name": "Curry Leaf Kitchen",
+    "cuisine": "Andhra",
+    "neighborhood": "BTM Layout",
+    "price": 169,
+    "vegetarian": false,
+    "rating": 4.7,
+    "description": "Andhra lunches with a lively chilli kick and plenty of curry leaves.",
+    "deliveryWindow": "12:15–1:45 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Rice, gongura chicken and cucumber pappu"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Tomato pappu, rice and okra fry"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Egg pulusu, rice and cabbage fry"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Gongura pappu, rice and potato fry"
+      },
+      {
+        "day": "Friday",
+        "meal": "Pepper chicken, rice and rasam"
+      }
+    ]
+  },
+  {
+    "id": "puran",
+    "name": "Puran’s Tiffins",
+    "cuisine": "Maharashtrian",
+    "neighborhood": "JP Nagar",
+    "price": 139,
+    "vegetarian": true,
+    "rating": 4.6,
+    "description": "A rotating vegetarian lunch of bhakri, bhaji and Maharashtrian amti.",
+    "deliveryWindow": "12:30–2:00 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Jowar bhakri, pithla and thecha"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Varan bhaat, beans bhaji and pickle"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Chapatis, bharli vangi and amti"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Masale bhaat, cucumber koshimbir and yogurt"
+      },
+      {
+        "day": "Friday",
+        "meal": "Matki usal, bhakri and cabbage bhaji"
+      }
+    ]
+  },
+  {
+    "id": "kadai",
+    "name": "Little Kadai",
+    "cuisine": "Punjabi",
+    "neighborhood": "Whitefield",
+    "price": 189,
+    "vegetarian": false,
+    "rating": 4.7,
+    "description": "Punjabi-style tiffins with slow-cooked gravies and soft whole-wheat rotis.",
+    "deliveryWindow": "12:00–1:30 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Chicken curry, rotis and onion salad"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Dal makhani, rice and carrot salad"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Egg bhurji, rotis and dal"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Paneer bhurji, rotis and yogurt"
+      },
+      {
+        "day": "Friday",
+        "meal": "Chicken pulao, cucumber raita and pickle"
+      }
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana Leaf Lunches",
+    "cuisine": "Tamil",
+    "neighborhood": "Malleswaram",
+    "price": 129,
+    "vegetarian": true,
+    "rating": 4.7,
+    "description": "Tamil-style rice meals with rasam, poriyal and seasonal vegetables.",
+    "deliveryWindow": "12:15–1:45 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Rice, pepper rasam and cabbage poriyal"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Curd rice and chilli potato"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Rice, kara kuzhambu and beans poriyal"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Coconut rice and vegetable kootu"
+      },
+      {
+        "day": "Friday",
+        "meal": "Rice, arachuvitta sambar and appalam"
+      }
+    ]
+  },
+  {
+    "id": "coastal",
+    "name": "Coastal Lunch Box",
+    "cuisine": "Mangalorean",
+    "neighborhood": "Domlur",
+    "price": 199,
+    "vegetarian": false,
+    "rating": 4.8,
+    "description": "Coastal flavours with fragrant spice pastes, coconut and neer dosa.",
+    "deliveryWindow": "12:30–2:00 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Neer dosa, chicken sukka and salad"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Rice, fish curry and vegetable palya"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Kori rotti and cucumber salad"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Coconut rice, chana gassi and cabbage"
+      },
+      {
+        "day": "Friday",
+        "meal": "Neer dosa, egg curry and chutney"
+      }
+    ]
+  },
+  {
+    "id": "bowl",
+    "name": "The Everyday Bowl",
+    "cuisine": "Contemporary Indian",
+    "neighborhood": "Bellandur",
+    "price": 159,
+    "vegetarian": true,
+    "rating": 4.5,
+    "description": "Vegetarian bowls filled with grains, vegetables and homemade dressings.",
+    "deliveryWindow": "12:00–1:45 pm",
+    "weeklyMenu": [
+      {
+        "day": "Monday",
+        "meal": "Jeera rice bowl, chickpeas and mint yogurt"
+      },
+      {
+        "day": "Tuesday",
+        "meal": "Millet bowl, roasted pumpkin and lentils"
+      },
+      {
+        "day": "Wednesday",
+        "meal": "Brown rice, paneer and greens"
+      },
+      {
+        "day": "Thursday",
+        "meal": "Moong khichdi, roasted carrots and yogurt"
+      },
+      {
+        "day": "Friday",
+        "meal": "Lemon millet, kidney beans and tomato salad"
+      }
+    ]
+  }
+]
