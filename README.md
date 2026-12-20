@@ -84,3 +84,17 @@ fun loadKitchens() {
     }
 }
 ```
+
+## Task 3 · Release note
+
+**Before publishing.** On a small-screen Android 7.0 emulator (API 24) and a Pixel 8 running Android 15 (API 35), browse the bundled catalog in airplane mode and open a kitchen. From a fresh install, verify that the automatic paywall appears on the third cold launch and that **Subscribe** opens it on demand. Check that the disclosure says ₹1 now and names the date 24 hours later for ₹249, including a test near midnight. Rotate on the paywall, start the simulated trial, then kill the background process and force-stop and reopen the app. Confirm that the full menu and delivery window stay available and that the paywall stays hidden.
+
+**Production monitoring.** The most likely regression is the paywall reappearing for a subscriber after a restart. Before rollout, connect the existing analytics interface to a production event sink and attach the app version and an anonymous install ID. Alert if a `paywall_viewed` event follows `trial_started` for the same install. The expected count is zero. QA can check these events in Logcat today.
+
+**11 p.m. rollback.** Halt the staged rollout in Play Console. For users who already updated, build a hotfix from the last known-good source with a higher version code, preserving the application ID and trial data. For a first release with no prior version, ship a targeted fix. Repeat the paid-relaunch check on both devices before resuming rollout.
+
+**Next three builds**
+
+1. Delivery booking with address validation and slot capacity.
+2. Real subscription management with renewal status, receipts, and cancellation.
+3. Order history and delivery tracking.
